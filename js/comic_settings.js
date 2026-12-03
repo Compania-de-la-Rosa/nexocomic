@@ -86,10 +86,31 @@ const series = {
                 authorNotes: ``,
             },
             {
-                title: "AU: Donald malvado",
+                title: "AU - Donald el Malvado #1",
                 date: writeDate(2026, 12, 3),
                 altText: "",
-                imageFiles: 4,                 // las tres partes seguidas: #1, #2 (dos imágenes) y #3
+                imageFiles: 1,
+                authorNotes: ``,
+            },
+            {
+                title: "AU - Donald el Malvado #2",
+                date: writeDate(2026, 12, 3),
+                altText: "",
+                imageFiles: 1,
+                authorNotes: ``,
+            },
+            {
+                title: "AU - Donald el Malvado #2.2",
+                date: writeDate(2026, 12, 3),
+                altText: "",
+                imageFiles: 1,
+                authorNotes: ``,
+            },
+            {
+                title: "AU - Donald el Malvado #3",
+                date: writeDate(2026, 12, 3),
+                altText: "",
+                imageFiles: 1,
                 authorNotes: ``,
             },
         ],
