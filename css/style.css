@@ -282,6 +282,21 @@ footer a:hover {
   color: #868d26
 }
 
+/* nombres de los autores en el copyright */
+footer .footerOz {
+  color: #1d4ed8; /* azul */
+  font-weight: bold;
+}
+
+footer a.footerKalo {
+  color: #7b2cbf; /* violeta */
+  font-weight: bold;
+}
+
+footer a.footerKalo:hover {
+  color: #5a189a;
+}
+
 /* take away margins from the edges of the screen */
 html, body {
   margin: 0;
