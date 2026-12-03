@@ -48,9 +48,9 @@ const series = {
         folder: "img/comics/anexo",
         thumbFolder: "img/thumbs/anexo",
         pages: [
-            // aquí van los minicómics del Anexo
+            // aquí van los minicómics del Anexo (en este orden: el primero es el 1)
             {
-                title: "¡Alas de Ícaro!",
+                title: "Cap 1: Erik el agente",
                 date: writeDate(2026, 12, 3),
                 credits: {
                     label: "Dibujado y escrito por:",
@@ -64,6 +64,19 @@ const series = {
             },
             {
                 title: "Cap 2: Theo sí nos traiciona",
+                date: writeDate(2026, 12, 3),
+                credits: {
+                    label: "Dibujado y escrito por:",
+                    name: "CrimsonKalo",
+                    url: "https://ko-fi.com/crimsonkalo",
+                },
+                altText: "",
+                imageFiles: 1,
+                ext: "webp",
+                authorNotes: ``,
+            },
+            {
+                title: "¡Alas de Ícaro!",
                 date: writeDate(2026, 12, 3),
                 credits: {
                     label: "Dibujado y escrito por:",
