@@ -1,10 +1,12 @@
-//the footer of the site would be handled in this javascript file, so you don't have to copypaste the whole thing onto every page.
-//at the bottom of your page, but before the js script calls and the closing body tag, put an empty div with a class of "writeFooter"
+//pie de página de toda la web: se escribe aquí una sola vez y aparece en cada página que tenga un <div class="writeFooter"></div>
+//el año del copyright se actualiza solo
+const footerYear = new Date().getFullYear();
+
 document.querySelector(".writeFooter").innerHTML = `
     <footer align="center">
-        <p>Aquí va el pie de página, donde puedes poner la información de copyright y demás.</p>
-        <p>También hay un enlace a Rarebit. Tú decides si quitarlo o no, pero estaría genial dejarlo para correr la voz...</p>
+        <p>© ${footerYear} MisterOz y <a href="https://ko-fi.com/crimsonkalo">CrimsonKalo</a>. Todos los derechos reservados.</p>
+        <p>Nexo, sus personajes, historias e ilustraciones son obra original de sus autores. Queda prohibida su reproducción, distribución o uso comercial sin permiso expreso.</p>
         <p><strong>Hecho con</strong></p>
-        <a href="https://rarebit.neocities.org"><img src="img/rarebitlogo_small.png" height = "30" /></a>
+        <a href="https://rarebit.neocities.org"><img src="img/rarebitlogo_small.png" height="30" alt="Rarebit" /></a>
     </footer>
 `;
