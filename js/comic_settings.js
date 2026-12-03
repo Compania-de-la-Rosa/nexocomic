@@ -7,6 +7,7 @@
 // 1. Sube la imagen a la carpeta de su serie:
 //      Maidstone -> img/comics/maidstone/pg1.jpg, pg2.jpg, pg3.jpg...
 //      Anexo     -> img/comics/anexo/pg1.jpg, pg2.jpg...
+//      Dibujos   -> img/dibujos/pg1.jpg, pg2.jpg... (miniatura: img/thumbs/dibujos/pg1.jpg)
 //    Si una página tiene varias imágenes: pg5_1.jpg, pg5_2.jpg (y pon imageFiles: 2)
 // 2. (Opcional) Miniatura para el archivo: img/thumbs/maidstone/pg1.png, etc.
 // 3. Añade su entrada en la lista "pages" de la serie, más abajo, copiando esta plantilla:
@@ -19,7 +20,7 @@
 //          ext: "webp",                       // (opcional) formato si no es jpg: "png", "webp"...
 //          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")
 //          credits: { label: "Dibujado y escrito por:", name: "Nombre", url: "https://..." }, // (opcional) créditos con enlace
-//          authorNotes: `<p>Notas de autor (admite HTML).</p>`,
+//          authorNotes: `<p>Notas de autor (admite HTML).</p>`,   // si se deja vacío, no sale la caja de notas
 //      },
 //
 // El número de página es su posición en la lista (la primera es la 1).
@@ -103,7 +104,7 @@ const series = {
                 title: "AU - Donald el Malvado #2.2",
                 date: writeDate(2026, 12, 3),
                 altText: "",
-                imageFiles: 2,                 // la última viñeta va aparte y más grande para que se lea el texto
+                imageFiles: 1,                 // tira ampliada a 900px de ancho para que se lea el texto
                 authorNotes: ``,
             },
             {
@@ -111,6 +112,85 @@ const series = {
                 date: writeDate(2026, 12, 3),
                 altText: "",
                 imageFiles: 1,
+                authorNotes: ``,
+            },
+        ],
+    },
+
+    dibujos: {
+        name: "Dibujos",
+        viewer: "dibujos.html",
+        folder: "img/dibujos",
+        thumbFolder: "img/thumbs/dibujos",
+        thumbExt: "jpg",                       // miniaturas en jpg (pesan menos)
+        // cada dibujo se ve en su propia página, con notas de autor opcionales (authorNotes)
+        pages: [
+            {
+                title: "Tension",
+                date: writeDate(2026, 12, 3),
+                ext: "webp",
+                altText: "Ilustración con varios personajes de Nexo y el cartel TENSION",
+                authorNotes: ``,
+            },
+            {
+                title: "Mothman",
+                date: writeDate(2026, 12, 3),
+                ext: "webp",
+                altText: "Ilustración MOTHMAN: personaje rubio tapándose la cara con la mano",
+                authorNotes: ``,
+            },
+            {
+                title: "Nexo y otras historias del plano onírico",
+                date: writeDate(2026, 12, 3),
+                ext: "webp",
+                altText: "Ilustración en grises con varios personajes de Nexo",
+                credits: {
+                    label: "Dibujado por:",
+                    name: "CrimsonKalo",
+                    url: "https://ko-fi.com/crimsonkalo",
+                },
+                authorNotes: ``,
+            },
+            {
+                title: "NEXO",
+                date: writeDate(2026, 12, 3),
+                ext: "webp",
+                altText: "Cuatro retratos de personajes formando la palabra NEXO",
+                authorNotes: ``,
+            },
+            {
+                title: "Lámina de insectos",
+                date: writeDate(2026, 12, 3),
+                ext: "webp",
+                altText: "Una polilla con una rosa roja, una avispa, una abeja y una araña",
+                authorNotes: ``,
+            },
+            {
+                title: "I am an appetite, nothing more",
+                date: writeDate(2026, 12, 3),
+                ext: "jpg",
+                altText: "Ilustración en morado y turquesa con el texto I AM AN APPETITE NOTHING MORE",
+                authorNotes: ``,
+            },
+            {
+                title: "Your rhinestone eyes",
+                date: writeDate(2026, 12, 3),
+                ext: "jpg",
+                altText: "Personaje sonriente de pelo rizado en rojo con el texto YOUR RHINESTONE EYES ARE LIKE FACTORIES FAR AWAY",
+                authorNotes: ``,
+            },
+            {
+                title: "La polilla y la rosa",
+                date: writeDate(2026, 12, 3),
+                ext: "webp",
+                altText: "Figura con alas de polilla luminosas junto a una rosa roja, rodeada de siluetas, con un poema en vertical",
+                authorNotes: ``,
+            },
+            {
+                title: "Fix your hearts or die",
+                date: writeDate(2026, 12, 3),
+                ext: "jpg",
+                altText: "Póster de NEXO con el texto FIX YOUR HEARTS OR DIE y seis retratos de personajes",
                 authorNotes: ``,
             },
         ],

@@ -33,19 +33,9 @@
             <h2>ANEXO</h2>
         </div>
 
-        <!-- DIBUJOS: ilustraciones sueltas. para añadir una, sube la imagen a img/dibujos/ y copia una línea "drawingItem" -->
+        <!-- DIBUJOS: ilustraciones, también desde js/comic_settings.js. cada una se abre en dibujos.html con sus notas -->
         <div class="archiveSection archiveDrawings">
             <h2>Dibujos</h2>
-            <div class="drawingGrid">
-                <a class="drawingItem" href="img/dibujos/dibujo1.webp" target="_blank"><img src="img/dibujos/dibujo1.webp" alt="Ilustración con varios personajes de Nexo y el cartel TENSION" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo2.webp" target="_blank"><img src="img/dibujos/dibujo2.webp" alt="Ilustración MOTHMAN: personaje rubio tapándose la cara con la mano" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo3.webp" target="_blank"><img src="img/dibujos/dibujo3.webp" alt="Ilustración en grises: Nexo y otras historias del plano onírico, por CrimsonKalo" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo4.webp" target="_blank"><img src="img/dibujos/dibujo4.webp" alt="Cuatro retratos de personajes formando la palabra NEXO" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo5.webp" target="_blank"><img src="img/dibujos/dibujo5.webp" alt="Lámina de insectos de Nexo: una polilla con una rosa roja, una avispa, una abeja y una araña" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo6.jpg" target="_blank"><img src="img/dibujos/dibujo6.jpg" alt="Ilustración en morado y turquesa con el texto I AM AN APPETITE NOTHING MORE" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo7.jpg" target="_blank"><img src="img/dibujos/dibujo7.jpg" alt="Ilustración en rojo de un personaje sonriente de pelo rizado con el texto YOUR RHINESTONE EYES ARE LIKE FACTORIES FAR AWAY" loading="lazy"/></a>
-                <a class="drawingItem" href="img/dibujos/dibujo8.webp" target="_blank"><img src="img/dibujos/dibujo8.webp" alt="Ilustración en azul: una figura con alas de polilla luminosas se arrodilla junto a una rosa roja, rodeada de siluetas en la oscuridad, con un poema en vertical" loading="lazy"/></a>
-            </div>
         </div>
     </div>
     
@@ -58,22 +48,5 @@
 <script src="js/comic_archive.js" defer></script>
 <script src="js/comic_footer.js" defer></script>
 
-<!-- visor de dibujos: al hacer clic se abre la imagen en grande; clic o Esc para cerrar -->
-<div id="drawingViewer" hidden><img alt=""/></div>
-<script>
-    const viewer = document.getElementById("drawingViewer");
-    const viewerImg = viewer.querySelector("img");
-    document.querySelectorAll(".drawingItem").forEach(link => {
-        link.addEventListener("click", e => {
-            e.preventDefault();
-            viewerImg.src = link.href;
-            viewerImg.alt = link.querySelector("img").alt;
-            viewer.hidden = false;
-        });
-    });
-    const closeViewer = () => { viewer.hidden = true; viewerImg.removeAttribute("src"); };
-    viewer.addEventListener("click", closeViewer);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
-</script>
 </body>
 </html>

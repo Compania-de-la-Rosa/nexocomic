@@ -390,34 +390,12 @@ html, body {
 .drawingItem img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* miniatura cuadrada; la imagen completa se ve al hacer clic */
+  object-fit: cover; /* miniatura cuadrada; al hacer clic se abre su página en dibujos.html */
   display: block;
 }
 
 .drawingItem:hover {
   transform: scale(1.04);
-}
-
-/* visor a pantalla completa */
-#drawingViewer {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(0, 0, 0, 0.85);
-  cursor: zoom-out;
-}
-
-#drawingViewer[hidden] {
-  display: none;
-}
-
-#drawingViewer img {
-  max-width: 94vw;
-  max-height: 94vh;
-  box-shadow: 0 0 0 3px #ffffff;
 }
 
 /* créditos debajo del cómic: cursiva y gris suave */

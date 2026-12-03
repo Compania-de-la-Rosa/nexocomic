@@ -1,5 +1,5 @@
 //comic_archive.js was created by geno7
-//adaptado: genera solo el archivo de MAIDSTONE (agrupado por arcos) y del ANEXO a partir de comic_settings.js.
+//adaptado: genera el archivo de MAIDSTONE (agrupado por arcos), del ANEXO y de los DIBUJOS a partir de comic_settings.js.
 //no hace falta tocar este archivo para añadir páginas o arcos: se hace todo en comic_settings.js.
 
 //AJUSTES DEL ARCHIVO
@@ -44,22 +44,35 @@ const archiveNewestFirst = false; //true = las más recientes arriba
     container.appendChild(buildGrid(s));
 })();
 
-//cuadrícula de miniaturas cuadradas (usada por el ANEXO)
-function buildGrid(s) {
+//DIBUJOS: galería de miniaturas grandes; cada una abre su página en dibujos.html
+(function writeDibujos() {
+    const s = series.dibujos;
+    const container = document.querySelector(".archiveDrawings");
+    if (!container) return;
+    if (!s.pages.length) {
+        container.appendChild(emptyNote());
+        return;
+    }
+    container.appendChild(buildGrid(s, "drawingGrid", "drawingItem", "Dibujo "));
+})();
+
+//cuadrícula de miniaturas cuadradas (ANEXO y DIBUJOS)
+function buildGrid(s, gridClass = "archiveGrid", itemClass = "archiveGridItem", fallbackTitle = "Minicómic ") {
     const grid = document.createElement("div");
-    grid.className = "archiveGrid";
+    grid.className = gridClass;
     const nums = s.pages.map((p, i) => i + 1);
     const list = archiveNewestFirst ? nums.reverse() : nums;
     list.forEach((i) => {
         const data = s.pages[i - 1];
-        const pgTitle = data.title || ("Minicómic " + i);
+        const pgTitle = data.title || (fallbackTitle + i);
         const link = document.createElement("a");
-        link.className = "archiveGridItem";
+        link.className = itemClass;
         link.href = `${s.viewer}?pg=${i}${navScrollTo}`;
         link.title = pgTitle + (data.date ? " (" + data.date + ")" : "");
         const img = document.createElement("img");
         img.alt = pgTitle;
-        img.src = s.thumbFolder + "/" + image + i + "." + thumbExt;
+        img.src = s.thumbFolder + "/" + image + i + "." + (s.thumbExt || thumbExt);
+        img.loading = "lazy";
         img.onerror = function () { this.onerror = null; this.src = thumbDefaultPath; };
         link.appendChild(img);
         grid.appendChild(link);
