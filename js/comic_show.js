@@ -8,10 +8,14 @@
 
 
 
-writeNav(true); //show navigation for comic pages. to toggle either images or text for nav, set this to true or false.
+if (maxpg == 0) {
+  //la serie todavía no tiene páginas: mostrar un aviso en lugar del cómic
+  document.querySelector(".writePageClickable").innerHTML = `<h2 class="emptySeries">${emptyMessage}</h2>`;
+  const notes = document.querySelector("#authorNotes");
+  if (notes) notes.style.display = "none";
+} else {
 
-//debug
-console.log(pg)
+writeNav(true); //show navigation for comic pages. to toggle either images or text for nav, set this to true or false.
 
 writePageTitle(".writePageTitle", true, " - "); //write title of page. true/false
 
@@ -23,6 +27,8 @@ keyNav(); //enables navigation through the comic with the arrow keys and WSAD. I
 
 // below this point is more under-the-hood type stuff that we only encourage messing with if you're more familiar with js, 
 // but it's still commented as extensively as possible anyway just in case
+
+}
 
 //SHOW COMIC PAGE, with clickable link
 function writePageClickable(div,clickable) {
@@ -39,17 +45,18 @@ function writePageClickable(div,clickable) {
 function writePageTitle(div,toggleNum, char) {
   if (pgData.length >= pg) {
     //display title of current page
-    document.querySelector(div).innerHTML = `<h1>${pgData[pg - 1].title}</h1>`;
-    if (toggleNum) {
+    const title = pgData[pg - 1].title || ("Página " + pg); //sin título: "Página X"
+    document.querySelector(div).innerHTML = `<h1>${title}</h1>`;
+    if (toggleNum && pgData[pg - 1].title) {
         //toggle whether you want to display the page number
-        document.querySelector(div).innerHTML = `<h1>${pgData[pg - 1].pgNum + char + pgData[pg - 1].title}</h1>`; //char denotes a separating character between the number and the title
+        document.querySelector(div).innerHTML = `<h1>${pgData[pg - 1].pgNum + char + title}</h1>`; //char denotes a separating character between the number and the title
     }
   }
 }
 
 function writeAuthorNotes(div) { //display author notes
   if (pgData.length >= pg) {
-    return document.querySelector(div).innerHTML = `${pgData[pg-1].authorNotes}`
+    return document.querySelector(div).innerHTML = `${pgData[pg-1].authorNotes || ""}`
   }
 }
 
@@ -69,7 +76,7 @@ function writePage() {
     return page;
   } else if (pgData.length >= pg) { //if the array is not blank, and if its at least long enough to have an entry for the current page
 
-    altText = pgData[pg - 1].altText; //set alt text to the text defined in the array
+    altText = pgData[pg - 1].altText || ""; //set alt text to the text defined in the array
 
     if (pgData[pg-1].imageFiles > 1) { //if theres more than one page segment
     for (let i = 1; i < pgData[pg-1].imageFiles+1; i++) { //for loop to put all the parts of the image on the webpage
@@ -88,16 +95,6 @@ function writePage() {
     return page;
   }
 }
-
-//debug
-console.log("array blank/not long enough? " + (pgData.length < pg));
-console.log("array length - " + pgData.length);
-console.log("current page - " + pg);
-console.log("number of page segments - " + pgData[pg-1].imageFiles);
-console.log("alt text - " + `"` + pgData[pg - 1].altText + `"`);
-
-console.log("nav text - " + navText);
-console.log("nav image file extension - " + navExt);
 
 function imgOrText(setImg,navTextSet) { //function that writes the indicated nav button as either an image or text
 

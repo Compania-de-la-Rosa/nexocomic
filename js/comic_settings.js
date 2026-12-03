@@ -1,122 +1,95 @@
 //comic_settings.js was created by geno7, with much needed assistance from Dannarchy
+//adaptado para dos series: MAIDSTONE (cómic principal, por arcos) y ANEXO (minicómics)
 
-//this is the main file you'll be messing with to manage and update your comic. most (not all) of the main toggle-able settings are here.
+//////////////////////////////////////////////////////////////////
+// CÓMO AÑADIR UNA PÁGINA
+//
+// 1. Sube la imagen a la carpeta de su serie:
+//      Maidstone -> img/comics/maidstone/pg1.jpg, pg2.jpg, pg3.jpg...
+//      Anexo     -> img/comics/anexo/pg1.jpg, pg2.jpg...
+//    Si una página tiene varias imágenes: pg5_1.jpg, pg5_2.jpg (y pon imageFiles: 2)
+// 2. (Opcional) Miniatura para el archivo: img/thumbs/maidstone/pg1.png, etc.
+// 3. Añade su entrada en la lista "pages" de la serie, más abajo, copiando esta plantilla:
+//
+//      {
+//          title: "Título de la página",      // si lo dejas vacío sale "Página X"
+//          date: writeDate(2026, 12, 3),      // año, mes, día
+//          altText: "",                       // texto al pasar el ratón
+//          imageFiles: 1,                     // cuántas imágenes forman la página
+//          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")
+//          authorNotes: `<p>Notas de autor (admite HTML).</p>`,
+//      },
+//
+// El número de página es su posición en la lista (la primera es la 1).
+// No hace falta actualizar ningún contador: el total se calcula solo.
+//////////////////////////////////////////////////////////////////
 
-//comic_archive has more settings pertaining to the archive page, and comic_show has settings pertaining to the main place that pages of your comic are displayed.
+const series = {
+    maidstone: {
+        name: "Maidstone",
+        viewer: "index.html",                  // página donde se lee esta serie
+        folder: "img/comics/maidstone",
+        thumbFolder: "img/thumbs/maidstone",
+        // Arcos de Maidstone, en orden. El arco 1 es el primero de la lista.
+        // Para añadir uno nuevo, añade su nombre al final: "Arco 2: El regreso"
+        arcs: [
+            "Arco 1",
+        ],
+        pages: [
+            // aquí van las páginas de Maidstone
+        ],
+    },
 
-let pg = Number(findGetParameter("pg")); //make "pg" mean the current page number (this line doesnt work unless I put it here, if you're inexperienced with js dont worry about it)
+    anexo: {
+        name: "Anexo",
+        viewer: "anexo.html",
+        folder: "img/comics/anexo",
+        thumbFolder: "img/thumbs/anexo",
+        pages: [
+            // aquí van los minicómics del Anexo
+        ],
+    },
+};
 
 ////////////////////////
-//VARIABLES FOR TWEAKING
+//AJUSTES GENERALES
 ////////////////////////
 
-//REALLY IMPORTANT ONES
-const maxpg = 14; //the current number of pages your comic has in total. this DOESNT necessarily mean number of IMAGE FILES as it doesn't count pages split into multiple files. 
-//YOU MUST UPDATE THIS NUMBER EVERY TIME YOU ADD A NEW PAGE or else it wont display the most recent page
+const image = "pg"; //nombre base de los archivos de página (pg1.jpg, pg2.jpg...)
+const imgPart = "_" //separador para páginas divididas en varias imágenes (pg2_1, pg2_2...)
+const ext = "jpg"; //extensión de las páginas
 
-// COMIC PAGE SETTINGS
-const folder = "img/comics"; //directory of the folder where you keep all the comics
-const image = "pg"; //what you'll name all your comic pages
-const imgPart = "_" //special character(s) you put after the page number to subdivide pages into multiple image files (ie pg2_1, pg2_2, etc)
-const ext = "jpg"; //file extension of your comic pages
+const thumbExt = "png" //extensión de las miniaturas
+const thumbDefaultPath = "img/thumbs/default.png" //miniatura por defecto si una página no tiene la suya
 
-//THUMBNAIL SETTINGS
-const thumbFolder = "img/thumbs" //directory of the folder where you keep all the thumbnail images for the comics, in case you want the archive page to use thumbnails.
-const thumbExt = "png" //file extension of thumbnails
-const thumbDefault = "default" //name of the default thumbnail that displays when no thumbnail is set, located in the directory you set thumbFolder to.
+const navText = ["Primera","Anterior","Siguiente","Última"]; //texto alternativo de los botones de navegación
+const navFiles = ["first","previous","next","last"]; //nombres de archivo de los botones (img/comicnav/nav_first.png...). déjalos en inglés
+const navFolder = "img/comicnav"; //carpeta de los botones de navegación
+const navExt = "png" //extensión de los botones
+const navScrollTo = "#showComic"; //al cambiar de página, la web baja hasta este elemento. déjalo vacío ("") para desactivarlo
 
-//NAVIGATION SETTINGS
-const navText = ["Primera","Anterior","Siguiente","Última"]; //alt text for your nav images, or just the text that shows up if you're not using images
-const navFiles = ["first","previous","next","last"]; //nav image file names (img/comicnav/nav_first.png, etc.). keep these in English to match the files
-const navFolder = "img/comicnav"; //directory where nav images are stored
-const navExt = "png" //file extension of nav images
-const navScrollTo = "#showComic"; //id of the div you want the page to automatically scroll to when you click to the next comic. will turn off if you delete text between quotation marks
+const emptyMessage = "¡Próximamente!"; //lo que se muestra cuando una serie aún no tiene páginas
 
-if (pg == 0) {pg = maxpg;} //display MOST RECENT COMIC when the webpage is loaded. if you want to instead have the FIRST COMIC displayed first, change maxpg to 1.
+////////////////////////
+//NO HACE FALTA TOCAR NADA DE AQUÍ PARA ABAJO
+////////////////////////
 
-//pgData holds all the parameters for each of your pages. copypaste this and fill out accordingly:
-/* 
-    {
-        pgNum: ,
-        title: "",
-        date: writeDate([YEAR],[MONTH],[DAY]),
-        altText: "",
-        imageFiles: "",
-        authorNotes: ``
-    },
-*/
-//Note: the formatting is important! The whole thing won't show up if you forget to include the commas or curly braces in the right place.
+//serie de la página actual (el <body> de cada página lo indica con data-series="...")
+const currentSeriesKey = (document.body && document.body.dataset.series) || "maidstone";
+const currentSeries = series[currentSeriesKey];
 
-const pgData = [
-    {
-        pgNum: 1, //what page number it is
-        title: "El título de la primera página", //the title of the page (leaving this blank will default it to "Page X")
-        date: writeDate(2021, 3, 16), //the date on which the page was posted (mainly for the archive). The date is written using a function called "writeDate", basically just put writeDate and then some parenthesis and, comma separated, the year followed by the month and the day. Don't forget another comma at the end outside the parenthesis!
-        altText: "¡Aquí va un texto alternativo!", //the alt text (mouse over text) for this particular comic. put nothing inbetween the quotes for no alt text
-        imageFiles: 1, //how many image files this page is split into
-        authorNotes: `
-            <p>Si queréis escribir notas de autor, este es el sitio.</p>
-            <p>Podéis usar cualquier etiqueta HTML para darle formato: se mostrará todo lo que escribáis entre estas comillas invertidas.</p>
-            `,
-    },
-    {
-        pgNum: 2,
-        title: "El título de la segunda página",
-        date: writeDate(2021, 3, 17),
-        altText: "¡Más texto alternativo!",
-        imageFiles: 2,
-        authorNotes: `
-            <p>Cada página puede tener sus propias notas de autor.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vulputate, orci sit amet dignissim eleifend, magna felis malesuada nunc, ut sagittis purus mi ac urna. Fusce ligula urna, varius vel sapien sit amet, vulputate tempor felis. In hac habitasse platea dictumst. Aliquam laoreet volutpat interdum. Vestibulum non libero sit amet leo accumsan porttitor. Vivamus nec porttitor neque. Sed eget mauris quam.</p>
-            `,
-    },
-    {
-        pgNum: 3,
-        title: "El título de la tercera página",
-        date: writeDate(2021, 3, 18),
-        altText: "¡Todavía más texto alternativo!",
-        imageFiles: 1,
-        authorNotes: `
-            <p>Sed lectus magna, dignissim eu sapien quis, euismod pulvinar diam. In odio massa, auctor blandit dolor id, varius ultricies lacus. Suspendisse sed libero vel leo dictum consectetur. In fringilla elit sit amet placerat varius. Duis vel lacus ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nulla facilisi. Proin eleifend metus eu ex elementum venenatis. Curabitur sodales, ipsum placerat ornare convallis, sem eros convallis felis, vel efficitur erat ante id diam.</p>
-            `,
-    },
-    {
-        pgNum: 4,
-        title: "Aunque el título de una página sea muy largo, se ajustará solo",
-        date: writeDate(2021, 3, 19),
-        altText: "Cuánto texto alternativo...",
-        imageFiles: 1,
-        authorNotes: `
-            <p>Sed lectus magna, dignissim eu sapien quis, euismod pulvinar diam. In odio massa, auctor blandit dolor id, varius ultricies lacus. Suspendisse sed libero vel leo dictum consectetur. In fringilla elit sit amet placerat varius. Duis vel lacus ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nulla facilisi. Proin eleifend metus eu ex elementum venenatis. Curabitur sodales, ipsum placerat ornare convallis, sem eros convallis felis, vel efficitur erat ante id diam.</p>
-            `,
-    },
-    {
-        pgNum: 5,
-        title: "Y si no os apetece poner título a cada página, no hace falta.",
-        date: writeDate(2021, 3, 20),
-        altText: "¡Todavía más texto alternativo!",
-        imageFiles: 1,
-        authorNotes: `
-            <p>Sed lectus magna, dignissim eu sapien quis, euismod pulvinar diam. In odio massa, auctor blandit dolor id, varius ultricies lacus. Suspendisse sed libero vel leo dictum consectetur. In fringilla elit sit amet placerat varius. Duis vel lacus ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nulla facilisi. Proin eleifend metus eu ex elementum venenatis. Curabitur sodales, ipsum placerat ornare convallis, sem eros convallis felis, vel efficitur erat ante id diam.</p>
-            `,
-    },
-    {
-        pgNum: 6,
-        title: `Las páginas sin nombre no muestran título y aparecen como "Página [X]" en el archivo`,
-        date: writeDate(2021, 3, 21),
-        altText: "¡Todavía más texto alternativo!",
-        imageFiles: 1,
-        authorNotes: `
-            <p>Sed lectus magna, dignissim eu sapien quis, euismod pulvinar diam. In odio massa, auctor blandit dolor id, varius ultricies lacus. Suspendisse sed libero vel leo dictum consectetur. In fringilla elit sit amet placerat varius. Duis vel lacus ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nulla facilisi. Proin eleifend metus eu ex elementum venenatis. Curabitur sodales, ipsum placerat ornare convallis, sem eros convallis felis, vel efficitur erat ante id diam.</p>
-            `,
-    },
-];
+const folder = currentSeries.folder;
+const pgData = currentSeries.pages;
+const maxpg = pgData.length;
 
-//below is a function you dont rly need to mess with but if you're more experienced with js you can
+let pg = Number(findGetParameter("pg")); //página actual, según la URL (?pg=3)
+if (pg == 0 || pg > maxpg) {pg = maxpg;} //sin página indicada: muestra la más reciente. para empezar por la primera, cambia maxpg por 1
+if (pg < 0) {pg = 1;}
+pgData.forEach((p, i) => { p.pgNum = i + 1; }); //numera las páginas según su posición
 
-function findGetParameter(parameterName) { //function used to write a parameter to append to the url, to give each comic page its own unique url
+function findGetParameter(parameterName) { //lee un parámetro de la URL
     let result = null,
-    tmp = []; 
+    tmp = [];
     let items = location.search.substr(1).split("&");
     for (let index = 0; index < items.length; index++) {
         tmp = items[index].split("=");
@@ -125,8 +98,8 @@ function findGetParameter(parameterName) { //function used to write a parameter 
     return result;
 }
 
-function writeDate(year,month,day) { //write date of comic page
+function writeDate(year,month,day) { //fecha de publicación de la página
     const date = new Date(year,month-1,day)
-    .toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }) //format date in Spanish, e.g. "16 mar 2021"
+    .toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }) //formato español, p. ej. "16 mar 2021"
     return date
 }

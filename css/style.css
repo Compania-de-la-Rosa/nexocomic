@@ -216,3 +216,66 @@ html, body {
   margin: 0;
 }
 
+
+/* ARCHIVO: secciones Maidstone y ANEXO */
+.archiveSection {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.archiveSection + .archiveSection {
+  border-top: 3px solid #000000;
+  padding-top: 10px;
+}
+
+.archiveArc {
+  text-align: left;
+  width: 90%;
+  margin: 18px auto 6px;
+  border-bottom: 2px solid #707070;
+}
+
+.archiveEmpty, .emptySeries {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: #707070;
+}
+
+/* etiqueta "ANEXO" encima del visor de minicómics */
+.seriesLabel {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  margin-bottom: 0;
+}
+
+/* ANEXO en el archivo: cuadrícula de miniaturas cuadradas */
+.archiveGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 90%;
+  margin: 10px auto;
+}
+
+.archiveGridItem {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  overflow: hidden;
+  outline: 2px solid #000000;
+  transition: transform 0.12s ease;
+}
+
+.archiveGridItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta la miniatura a cuadrado */
+  display: block;
+}
+
+.archiveGridItem:hover {
+  transform: scale(1.08);
+  outline-color: #707070;
+}
