@@ -32,6 +32,17 @@
         <div class="archiveSection archiveAnexo">
             <h2>ANEXO</h2>
         </div>
+
+        <!-- DIBUJOS: ilustraciones sueltas. para añadir una, sube la imagen a img/dibujos/ y copia una línea "drawingItem" -->
+        <div class="archiveSection archiveDrawings">
+            <h2>Dibujos</h2>
+            <div class="drawingGrid">
+                <a class="drawingItem" href="img/dibujos/dibujo1.webp" target="_blank"><img src="img/dibujos/dibujo1.webp" alt="Ilustración con varios personajes de Nexo y el cartel TENSION" loading="lazy"/></a>
+                <a class="drawingItem" href="img/dibujos/dibujo2.webp" target="_blank"><img src="img/dibujos/dibujo2.webp" alt="Ilustración MOTHMAN: personaje rubio tapándose la cara con la mano" loading="lazy"/></a>
+                <a class="drawingItem" href="img/dibujos/dibujo3.webp" target="_blank"><img src="img/dibujos/dibujo3.webp" alt="Ilustración en grises: Nexo y otras historias del plano onírico, por CrimsonKalo" loading="lazy"/></a>
+                <a class="drawingItem" href="img/dibujos/dibujo4.webp" target="_blank"><img src="img/dibujos/dibujo4.webp" alt="Cuatro retratos de personajes formando la palabra NEXO" loading="lazy"/></a>
+            </div>
+        </div>
     </div>
     
     <!-- footer-->
@@ -42,5 +53,23 @@
 <script src="js/comic_settings.js" defer></script>
 <script src="js/comic_archive.js" defer></script>
 <script src="js/comic_footer.js" defer></script>
+
+<!-- visor de dibujos: al hacer clic se abre la imagen en grande; clic o Esc para cerrar -->
+<div id="drawingViewer" hidden><img alt=""/></div>
+<script>
+    const viewer = document.getElementById("drawingViewer");
+    const viewerImg = viewer.querySelector("img");
+    document.querySelectorAll(".drawingItem").forEach(link => {
+        link.addEventListener("click", e => {
+            e.preventDefault();
+            viewerImg.src = link.href;
+            viewerImg.alt = link.querySelector("img").alt;
+            viewer.hidden = false;
+        });
+    });
+    const closeViewer = () => { viewer.hidden = true; viewerImg.removeAttribute("src"); };
+    viewer.addEventListener("click", closeViewer);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
+</script>
 </body>
 </html>

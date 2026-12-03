@@ -366,6 +366,58 @@ html, body {
   outline-color: #707070;
 }
 
+/* DIBUJOS en el archivo: galería de ilustraciones */
+.drawingGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 90%;
+  margin: 10px auto;
+}
+
+.drawingItem {
+  display: block;
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  outline: 3px solid #000000;
+  transition: transform 0.12s ease;
+}
+
+.drawingItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* miniatura cuadrada; la imagen completa se ve al hacer clic */
+  display: block;
+}
+
+.drawingItem:hover {
+  transform: scale(1.04);
+}
+
+/* visor a pantalla completa */
+#drawingViewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  cursor: zoom-out;
+}
+
+#drawingViewer[hidden] {
+  display: none;
+}
+
+#drawingViewer img {
+  max-width: 94vw;
+  max-height: 94vh;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
 /* créditos debajo del cómic: cursiva y gris suave */
 .pageCredits {
   font-family: 'Nunito', sans-serif;
