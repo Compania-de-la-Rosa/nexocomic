@@ -89,6 +89,8 @@ header #nav {
   background-color: #707070;
   color: #ffffff;
   outline: 3px solid #000000;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; /* Extra Bold */
   font-size: 20px;
   width: 98%;
   margin: auto;
