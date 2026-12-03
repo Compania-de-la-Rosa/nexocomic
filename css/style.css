@@ -322,7 +322,9 @@ html, body {
 .aboutImage {
   display: block;
   margin: 0 auto 20px;
+  width: 500px;
   max-width: 98%;
+  height: auto;
 }
 
 .aboutText {
