@@ -297,3 +297,40 @@ html, body {
 .pageCredits a:hover {
   color: #6e6e6e;
 }
+
+/* ACERCA DE: poema centrado, imagen y texto */
+.aboutPoem {
+  margin: 10px auto 20px;
+  text-align: center;
+}
+
+.aboutPoem p {
+  font-family: 'Open Sans', sans-serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0 0 6px;
+}
+
+.aboutPoem cite {
+  font-family: 'Open Sans', sans-serif;
+  font-style: normal;
+  font-size: 14px;
+  color: #707070;
+}
+
+.aboutImage {
+  display: block;
+  margin: 0 auto 20px;
+  max-width: 98%;
+}
+
+.aboutText {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.subPage .aboutText p {
+  text-align: justify;
+  line-height: 1.6;
+}
