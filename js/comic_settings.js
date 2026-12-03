@@ -54,7 +54,7 @@ const series = {
                 date: writeDate(2026, 12, 3),
                 credits: {
                     label: "Dibujado y escrito por:",
-                    name: "CrimsomKalo",
+                    name: "CrimsonKalo",
                     url: "https://ko-fi.com/crimsonkalo",
                 },
                 altText: "",
@@ -65,6 +65,11 @@ const series = {
             {
                 title: "Cap 2: Theo sí nos traiciona",
                 date: writeDate(2026, 12, 3),
+                credits: {
+                    label: "Dibujado y escrito por:",
+                    name: "CrimsonKalo",
+                    url: "https://ko-fi.com/crimsonkalo",
+                },
                 altText: "",
                 imageFiles: 1,
                 ext: "webp",
