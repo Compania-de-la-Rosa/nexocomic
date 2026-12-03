@@ -18,50 +18,61 @@
     <!-- Open Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
 </head>
-<body align="center">
+<body>
 
     <!-- header -->
     <div class="writeHeader"></div>
 
-    <!-- this character page kind of sucks, its more of an example of the kinds of supplementary pages you can potentially add-->
-    
-    <div class="subPage clearfix" align="center">
+    <!-- personajes agrupados por facción. para añadir uno, copia un bloque "charCard" dentro de su grupo -->
+    <div class="subPage clearfix">
         <h1>Personajes</h1>
-        <p>Todas estas subpáginas son solo ejemplos de lo que se puede hacer: cambiadlas a vuestro gusto y cread algo mejor.</p>
-            <table class="charTable">
-                <!-- teena -->
-                <tr>
-                    <td>
-                    <img src="img/characters/teena.png" alt="Teena Merry" class="clearfix rightPic"/>
-                    <h2>Teena Merry</h2>
-                    <p>¡Una adolescente de lo más normal! Lee revistas, va detrás de los chicos... ¡ya sabes, cosas de chicas!</p>
-                    </td>
-                </tr>
-                <!-- pipsie -->
-                <tr>
-                    <td>
-                    <img src="img/characters/pipsie.png" alt="Pipsie Squeakie" class="clearfix rightPic"/>
-                    <h2>Pipsie Squeakie</h2>
-                    <p>¡La compañera de fechorías de Teena! Además tiene el pelo corto y negro, que mola.</p>
-                    </td>
-                </tr>
-                <!-- gwendolyn -->
-                <tr>
-                    <td>
-                    <img src="img/characters/gwendolyn.png" alt="Gwendolyn" class="clearfix rightPic"/>
-                    <h2>Gwendolyn</h2>
-                    <p>Una niña precoz y respondona de enfrente con la que Teena y Pipsie pasan el rato. A Teena le gusta muchísimo su hermano mayor.</p>
-                    </td>
-                </tr>
-                <!-- majima -->
-                <tr>
-                    <td>
-                    <img src="img/characters/majima.png" alt="Goro Majima" class="clearfix rightPic"/>
-                    <h2>Goro Majima</h2>
-                    <p>Tras perder un ojo y la confianza de su hermano jurado en un asesinato fallido, Majima salió de las deudas y escaló en la Yakuza hasta convertirse en capitán de la Familia Shimano, donde su ferocidad e imprevisibilidad en combate le valieron el apodo de "El Perro Loco de Shimano". Ahora es el patriarca de la Familia Majima, filial directa del Clan Tojo.</p>
-                    </td>
-                </tr>
-            </table>
+
+        <!-- desplegable: haz clic en el título para abrirlo o cerrarlo. añade "open" a <details> para que empiece abierto -->
+        <details class="charDropdown">
+            <summary>Dramatis Personae Maidstone</summary>
+
+            <section class="charGroup">
+                <h2>Estudiantes de Maidstone</h2>
+                <div class="charGrid">
+                    <div class="charCard">
+                        <img src="img/characters/estudiante1.png" alt="Constantine Anderson" class="charPortrait"/>
+                        <h3>Constantine Anderson</h3>
+                    </div>
+                    <div class="charCard">
+                        <img src="img/characters/estudiante2.png" alt="Theodore &quot;Theo&quot; Timothy Howard" class="charPortrait"/>
+                        <h3>Theodore "Theo" Timothy Howard</h3>
+                    </div>
+                    <div class="charCard">
+                        <img src="img/characters/estudiante3.png" alt="Margaret Baker" class="charPortrait"/>
+                        <h3>Margaret Baker</h3>
+                    </div>
+                    <div class="charCard">
+                        <img src="img/characters/estudiante4.png" alt="Erik Larsson" class="charPortrait"/>
+                        <h3>Erik Larsson</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charGroup">
+                <h2>Comunidad de Londres</h2>
+                <div class="charGrid">
+                    <div class="charCard">
+                        <img src="img/characters/londres1.png" alt="Donald Hayes" class="charPortrait"/>
+                        <h3>Donald Hayes</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charGroup">
+                <h2>La Orden de la Rosa</h2>
+                <div class="charGrid">
+                    <div class="charCard">
+                        <img src="img/characters/rosa1.png" alt="Katherine Villagran" class="charPortrait"/>
+                        <h3>Katherine Villagran</h3>
+                    </div>
+                </div>
+            </section>
+        </details>
     </div>
 
     <!-- footer -->

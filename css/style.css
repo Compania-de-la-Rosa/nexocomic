@@ -70,9 +70,68 @@ header img {
   margin-left:20px;
 }
 
-/* specific to Characters */
-.charTable, .charTable td { 
-  width: 100%;
+/* specific to Characters: retratos circulares agrupados */
+.charDropdown {
+  margin: 10px auto 20px;
+  border: 3px solid #000000;
+  text-align: center;
+}
+
+.charDropdown summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: 'Cherry Cream Soda', cursive;
+  font-size: 22px;
+  background-color: #000000;
+  color: #ffffff;
+  list-style-position: inside;
+}
+
+.charDropdown[open] summary {
+  margin-bottom: 10px;
+}
+
+.charDropdown .charGroup {
+  padding: 0 12px;
+}
+
+.charGroup {
+  margin: 10px 0 30px;
+}
+
+.charGroup h2 {
+  border-bottom: 3px solid #000000;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+.charGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.charCard {
+  width: 200px;
+}
+
+.charPortrait {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.charCard h3 {
+  margin: 0 0 6px;
+}
+
+.subPage .charCard p {
+  margin: 0;
+  line-height: 1.4;
 }
 
 /* link colors */
