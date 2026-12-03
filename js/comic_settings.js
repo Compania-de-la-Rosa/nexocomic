@@ -18,6 +18,7 @@
 //          imageFiles: 1,                     // cuántas imágenes forman la página
 //          ext: "webp",                       // (opcional) formato si no es jpg: "png", "webp"...
 //          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")
+//          credits: { label: "Dibujado y escrito por:", name: "Nombre", url: "https://..." }, // (opcional) créditos con enlace
 //          authorNotes: `<p>Notas de autor (admite HTML).</p>`,
 //      },
 //
@@ -51,6 +52,11 @@ const series = {
             {
                 title: "¡Alas de Ícaro!",
                 date: writeDate(2026, 12, 3),
+                credits: {
+                    label: "Dibujado y escrito por:",
+                    name: "CrimsomKalo",
+                    url: "https://www.instagram.com/kalo_kalito_/",
+                },
                 altText: "",
                 imageFiles: 1,
                 ext: "webp",

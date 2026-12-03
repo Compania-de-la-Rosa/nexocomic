@@ -51,6 +51,14 @@ function writePageTitle(div,toggleNum, char) {
         //toggle whether you want to display the page number
         document.querySelector(div).innerHTML = `<h1>${pgData[pg - 1].pgNum + char + title}</h1>`; //char denotes a separating character between the number and the title
     }
+    //créditos opcionales debajo del título, p. ej. "Dibujado y escrito por: Nombre" (con enlace si hay url)
+    const cr = pgData[pg - 1].credits;
+    if (cr && cr.name) {
+      const who = cr.url
+        ? `<a href="${cr.url}" target="_blank" rel="noopener">${cr.name}</a>`
+        : cr.name;
+      document.querySelector(div).innerHTML += `<p class="pageCredits">${cr.label ? cr.label + " " : ""}${who}</p>`;
+    }
   }
 }
 
