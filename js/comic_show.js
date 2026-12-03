@@ -56,7 +56,10 @@ function writePageTitle(div,toggleNum, char) {
 
 function writeAuthorNotes(div) { //display author notes
   if (pgData.length >= pg) {
-    return document.querySelector(div).innerHTML = `${pgData[pg-1].authorNotes || ""}`
+    const notes = (pgData[pg-1].authorNotes || "").trim();
+    const box = document.querySelector("#authorNotes");
+    if (!notes && box) box.style.display = "none"; //sin notas: ocultar la caja "Notas de autor"
+    return document.querySelector(div).innerHTML = notes
   }
 }
 
@@ -64,7 +67,8 @@ function writeAuthorNotes(div) { //display author notes
 function writePage() {
   let partExtension = ""; //part extension to add to the url if the image is split into multiple parts
   let altText = ""; //variable for alt text
-  let path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + ext; //path for your comics made out of variables strung together
+  const pageExt = (pgData[pg - 1] && pgData[pg - 1].ext) || ext; //cada página puede indicar su formato (p. ej. ext: "webp"); si no, se usa el general
+  let path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + pageExt; //path for your comics made out of variables strung together
   let page = ``;
 
   if (pgData.length < pg) { //if the array is blank or not long enough to have an entry for this page
@@ -81,7 +85,7 @@ function writePage() {
     if (pgData[pg-1].imageFiles > 1) { //if theres more than one page segment
     for (let i = 1; i < pgData[pg-1].imageFiles+1; i++) { //for loop to put all the parts of the image on the webpage
       partExtension = imgPart + i.toString();
-      path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + ext; //reinit path (there has to be a less dumb way to do this)
+      path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + pageExt; //reinit path (there has to be a less dumb way to do this)
       if (i > 1) {page += `<br/>`} //add line break
       page += `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />`; //add page segment
       }

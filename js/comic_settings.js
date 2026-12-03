@@ -16,6 +16,7 @@
 //          date: writeDate(2026, 12, 3),      // año, mes, día
 //          altText: "",                       // texto al pasar el ratón
 //          imageFiles: 1,                     // cuántas imágenes forman la página
+//          ext: "webp",                       // (opcional) formato si no es jpg: "png", "webp"...
 //          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")
 //          authorNotes: `<p>Notas de autor (admite HTML).</p>`,
 //      },
@@ -47,6 +48,14 @@ const series = {
         thumbFolder: "img/thumbs/anexo",
         pages: [
             // aquí van los minicómics del Anexo
+            {
+                title: "¡Alas de Ícaro!",
+                date: writeDate(2026, 12, 3),
+                altText: "",
+                imageFiles: 1,
+                ext: "webp",
+                authorNotes: ``,
+            },
         ],
     },
 };
