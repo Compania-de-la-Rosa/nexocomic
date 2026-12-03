@@ -62,6 +62,14 @@ const series = {
                 ext: "webp",
                 authorNotes: ``,
             },
+            {
+                title: "Cap 2: Theo sí nos traiciona",
+                date: writeDate(2026, 12, 3),
+                altText: "",
+                imageFiles: 1,
+                ext: "webp",
+                authorNotes: ``,
+            },
         ],
     },
 };

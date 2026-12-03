@@ -123,8 +123,8 @@ header #nav a:hover {
 
 /* style comic page image */
 .comicPage img {
-  width: 900px;
-  max-width: 98%;
+  width: auto; /* tamaño real de la imagen, sin estirarla */
+  max-width: min(900px, 98%); /* pero nunca más de 900px ni más ancha que la pantalla */
 }
 
 /* style author notes */
