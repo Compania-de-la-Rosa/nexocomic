@@ -44,7 +44,7 @@ function writeArchive(divClass, min, max, reverseOrder, useThumbs,useNums) {
         let cellDate = row.insertCell();
 
         //default values when you don't have page data set
-        let pgTitle = "Page " + i;
+        let pgTitle = "Página " + i;
         let pgDate = "";
         let pgNum = "";
 

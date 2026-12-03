@@ -5,10 +5,10 @@ document.querySelector(".writeHeader").innerHTML = `
         <a href="index.html"><img src="./img/logo.png" alt="" /></a> 
 
         <div id="nav">
-            <a href="index.html">HOME</a> |
-            <a href="archive.html">ARCHIVE</a> |
-            <a href="about.html">ABOUT</a> |
-            <a href="characters.html">CHARACTERS</a>
+            <a href="index.html">INICIO</a> |
+            <a href="archive.html">ARCHIVO</a> |
+            <a href="about.html">ACERCA DE</a> |
+            <a href="characters.html">PERSONAJES</a>
         </div>
     </header>
 `;
