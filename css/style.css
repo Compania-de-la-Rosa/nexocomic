@@ -474,3 +474,15 @@ html, body {
   text-align: justify;
   line-height: 1.6;
 }
+
+/* firma al final del texto de Acerca de */
+.subPage .aboutText p.aboutSignature {
+  text-align: right;
+  font-style: italic;
+  margin-top: 24px;
+}
+
+.aboutSignature .footerOz {
+  color: #1d4ed8; /* mismo azul que en el pie de página */
+  font-weight: bold;
+}
