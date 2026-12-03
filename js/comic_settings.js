@@ -85,6 +85,13 @@ const series = {
                 imageFiles: 1,
                 authorNotes: ``,
             },
+            {
+                title: "AU: Donald malvado",
+                date: writeDate(2026, 12, 3),
+                altText: "",
+                imageFiles: 4,                 // las tres partes seguidas: #1, #2 (dos imágenes) y #3
+                authorNotes: ``,
+            },
         ],
     },
 };
