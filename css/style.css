@@ -298,7 +298,7 @@ html, body {
   color: #6e6e6e;
 }
 
-/* ACERCA DE: poema centrado, imagen y texto */
+/* ACERCA DE: poema centrado, texto e imagen al final */
 .aboutPoem {
   margin: 10px auto 20px;
   text-align: center;
@@ -321,7 +321,7 @@ html, body {
 
 .aboutImage {
   display: block;
-  margin: 0 auto 20px;
+  margin: 30px auto 20px;
   width: 500px;
   max-width: 98%;
   height: auto;
