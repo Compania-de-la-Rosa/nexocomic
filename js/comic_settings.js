@@ -59,7 +59,6 @@ const series = {
                 },
                 altText: "",
                 imageFiles: 1,
-                ext: "webp",
                 authorNotes: ``,
             },
             {
@@ -72,7 +71,6 @@ const series = {
                 },
                 altText: "",
                 imageFiles: 1,
-                ext: "webp",
                 authorNotes: ``,
             },
             {
@@ -85,7 +83,6 @@ const series = {
                 },
                 altText: "",
                 imageFiles: 1,
-                ext: "webp",
                 authorNotes: ``,
             },
         ],
