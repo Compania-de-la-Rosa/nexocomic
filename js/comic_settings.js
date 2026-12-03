@@ -104,7 +104,7 @@ const series = {
                 title: "AU - Donald el Malvado #2.2",
                 date: writeDate(2026, 12, 3),
                 altText: "",
-                imageFiles: 1,                 // tira ampliada a 900px de ancho para que se lea el texto
+                imageFiles: 1,                 // tira ampliada a 750px de ancho para que se lea el texto
                 authorNotes: ``,
             },
             {
