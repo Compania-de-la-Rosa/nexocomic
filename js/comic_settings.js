@@ -103,7 +103,7 @@ const series = {
                 title: "AU - Donald el Malvado #2.2",
                 date: writeDate(2026, 12, 3),
                 altText: "",
-                imageFiles: 1,
+                imageFiles: 2,                 // la última viñeta va aparte y más grande para que se lea el texto
                 authorNotes: ``,
             },
             {
