@@ -55,7 +55,7 @@ const series = {
                 credits: {
                     label: "Dibujado y escrito por:",
                     name: "CrimsomKalo",
-                    url: "https://www.instagram.com/kalo_kalito_/",
+                    url: "https://ko-fi.com/crimsonkalo",
                 },
                 altText: "",
                 imageFiles: 1,

@@ -31,14 +31,24 @@ keyNav(); //enables navigation through the comic with the arrow keys and WSAD. I
 }
 
 //SHOW COMIC PAGE, with clickable link
+//créditos opcionales debajo del cómic, p. ej. "Dibujado y escrito por: Nombre" (con enlace si hay url)
+function creditsHtml() {
+    const cr = pgData[pg - 1] && pgData[pg - 1].credits;
+    if (!cr || !cr.name) return "";
+    const who = cr.url
+      ? `<a href="${cr.url}" target="_blank" rel="noopener">${cr.name}</a>`
+      : cr.name;
+    return `<p class="pageCredits">${cr.label ? cr.label + " " : ""}${who}</p>`;
+}
+
 function writePageClickable(div,clickable) {
     if (!clickable) {
-        document.querySelector(div).innerHTML = `<div class="comicPage">${writePage()}</div>`; //display comic page without link
+        document.querySelector(div).innerHTML = `<div class="comicPage">${writePage()}</div>${creditsHtml()}`; //display comic page without link
     } else if (pg < maxpg) {
         //check whether comic is on the last page
-        document.querySelector(div).innerHTML = `<div class="comicPage"><a href="?pg=${pg + 1}${navScrollTo}"/>${writePage()}</a></div>`; //display comic page and make it so that clicking it will lead you to the next page
+        document.querySelector(div).innerHTML = `<div class="comicPage"><a href="?pg=${pg + 1}${navScrollTo}"/>${writePage()}</a></div>${creditsHtml()}`; //display comic page and make it so that clicking it will lead you to the next page
     } else {
-        document.querySelector(div).innerHTML = `<div class="comicPage">${writePage()}</div>`; //display comic page without link
+        document.querySelector(div).innerHTML = `<div class="comicPage">${writePage()}</div>${creditsHtml()}`; //display comic page without link
     }
 }
 
@@ -50,14 +60,6 @@ function writePageTitle(div,toggleNum, char) {
     if (toggleNum && pgData[pg - 1].title) {
         //toggle whether you want to display the page number
         document.querySelector(div).innerHTML = `<h1>${pgData[pg - 1].pgNum + char + title}</h1>`; //char denotes a separating character between the number and the title
-    }
-    //créditos opcionales debajo del título, p. ej. "Dibujado y escrito por: Nombre" (con enlace si hay url)
-    const cr = pgData[pg - 1].credits;
-    if (cr && cr.name) {
-      const who = cr.url
-        ? `<a href="${cr.url}" target="_blank" rel="noopener">${cr.name}</a>`
-        : cr.name;
-      document.querySelector(div).innerHTML += `<p class="pageCredits">${cr.label ? cr.label + " " : ""}${who}</p>`;
     }
   }
 }
