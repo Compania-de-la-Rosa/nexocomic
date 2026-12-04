@@ -27,9 +27,11 @@ header img {
 
 /*FONTS*/
 
-/* header font */
+/* header font: Anton en todos los títulos (parecida al logo NEXO) */
 #showComic, header, h1, h2, h3, h4, h5 {
-  font-family: 'Cherry Cream Soda', cursive;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
 }
 
 /* body font */
@@ -71,12 +73,8 @@ header img {
 }
 
 /* specific to Characters: retratos circulares agrupados */
-.charPage h1,
-.charPage h2,
-.charPage h3,
 .charDropdown summary {
   font-family: 'Anton', 'Arial Narrow', sans-serif;
-  font-weight: 400;
   letter-spacing: 0.5px;
 }
 
@@ -306,14 +304,6 @@ html, body {
 
 
 /* ARCHIVO: secciones Maidstone, ANEXO y Dibujos */
-.archivePage h1,
-.archivePage h2,
-.archivePage h3 {
-  font-family: 'Anton', 'Arial Narrow', sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.5px;
-}
-
 .archivePage h1 { font-size: 40px; }
 .archivePage h2 { font-size: 28px; }
 
@@ -342,8 +332,9 @@ html, body {
 
 /* etiqueta "ANEXO" encima del visor de minicómics */
 .seriesLabel {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 800;
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
   margin-bottom: 0;
 }
 
