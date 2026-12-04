@@ -305,7 +305,18 @@ html, body {
 }
 
 
-/* ARCHIVO: secciones Maidstone y ANEXO */
+/* ARCHIVO: secciones Maidstone, ANEXO y Dibujos */
+.archivePage h1,
+.archivePage h2,
+.archivePage h3 {
+  font-family: 'Anton', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.archivePage h1 { font-size: 40px; }
+.archivePage h2 { font-size: 28px; }
+
 .archiveSection {
   width: 100%;
   margin-bottom: 30px;
