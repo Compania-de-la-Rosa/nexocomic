@@ -20,6 +20,7 @@
 //          ext: "webp",                       // (opcional) formato si no es jpg: "png", "webp"...
 //          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")
 //          credits: { label: "Dibujado y escrito por:", name: "Nombre", url: "https://..." }, // (opcional) créditos con enlace
+//          captions: { 1: `<p>Texto narrativo.</p>` },  // (opcional) texto centrado en cursiva debajo de la imagen 1, 2...
 //          authorNotes: `<p>Notas de autor (admite HTML).</p>`,   // si se deja vacío, no sale la caja de notas
 //      },
 //
@@ -40,6 +41,18 @@ const series = {
         ],
         pages: [
             // aquí van las páginas de Maidstone
+            {
+                title: "",
+                date: writeDate(2026, 12, 8),
+                altText: "Un puente de piedra con farolas lleva a un portón en arco, entre la niebla de un campo",
+                imageFiles: 1,                 // si se añaden más viñetas: pg1_1.jpg, pg1_2.jpg... y subir este número
+                arc: 1,
+                captions: {
+                    1: `<p>Parece un sueño. Estático e irresoluble. Casi como si el lugar hubiese sido extraído de un cuadro precioso: un campo cubierto por una niebla que flotaba a pocos metros del suelo, tan densa que apenas se podía ver un poco más allá de la palma de la mano.</p>
+                        <p>El frío se hacía cada vez más intenso, señal del fin del verano y el comienzo del otoño.</p>`,
+                },
+                authorNotes: ``,
+            },
         ],
     },
 

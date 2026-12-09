@@ -73,6 +73,13 @@ function writeAuthorNotes(div) { //display author notes
   }
 }
 
+//texto narrativo (centrado y en cursiva) que va debajo de una viñeta: se define en "captions" de cada página
+function panelText(part) {
+  const caps = pgData[pg - 1] && pgData[pg - 1].captions;
+  const txt = caps && caps[part];
+  return txt ? `<div class="panelText">${txt}</div>` : "";
+}
+
 //function used to split pages into multiple images if needed, and add alt text
 function writePage() {
   let partExtension = ""; //part extension to add to the url if the image is split into multiple parts
@@ -98,9 +105,10 @@ function writePage() {
       path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + pageExt; //reinit path (there has to be a less dumb way to do this)
       if (i > 1) {page += `<br/>`} //add line break
       page += `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />`; //add page segment
+      page += panelText(i); //texto narrativo debajo de esta viñeta, si lo hay
       }
     } else {
-      page = `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />`;
+      page = `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />` + panelText(1);
     }
     //debug
     console.log("page code to insert - " + page);
