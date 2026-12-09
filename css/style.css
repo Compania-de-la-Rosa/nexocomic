@@ -219,6 +219,12 @@ header #nav a:hover {
   margin: 0 0 12px;
 }
 
+/* variante "prosa": párrafos justificados con sangría, en vez de centrados */
+.panelText .prosa p {
+  text-align: justify;
+  text-indent: 2em;
+}
+
 /* style author notes */
 #authorNotes {
   background-color:#ffffff;

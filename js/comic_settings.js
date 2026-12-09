@@ -21,6 +21,7 @@
 //          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")
 //          credits: { label: "Dibujado y escrito por:", name: "Nombre", url: "https://..." }, // (opcional) créditos con enlace
 //          captions: { 1: `<p>Texto narrativo.</p>` },  // (opcional) texto centrado en cursiva debajo de la imagen 1, 2...
+//                                                        // para texto justificado con sangría: `<div class="prosa"><p>...</p></div>`
 //          authorNotes: `<p>Notas de autor (admite HTML).</p>`,   // si se deja vacío, no sale la caja de notas
 //      },
 //
@@ -60,11 +61,11 @@ const series = {
                 imageFiles: 1,                 // si una página tiene varias viñetas: pgN_1.jpg, pgN_2.jpg... y subir este número
                 arc: 1,
                 captions: {
-                    1: `<p>Lejos de todo —de la escuela, del puente y de la ciudad—, una pequeña cabaña dejaba escapar el humo de su chimenea, en medio del camino hacia aquel puente de piedra de gran marco adornado, rejas y portón de acero negro.</p>
+                    1: `<div class="prosa"><p>Lejos de todo —de la escuela, del puente y de la ciudad—, una pequeña cabaña dejaba escapar el humo de su chimenea, en medio del camino hacia aquel puente de piedra de gran marco adornado, rejas y portón de acero negro.</p>
                         <p>Dentro, tras las ventanas empañadas, un hombre despertaba al son de un reloj. Su mano ya conocía el recorrido; sabía bien dónde tocar para apagar esa maldita alarma.</p>
                         <p>Poco a poco, entre gruñidos, se levantó y tomó los lentes que había dejado a un costado de la cama. La estufa estaba prácticamente sofocada. Miró a su alrededor y comenzó la rutina de la mañana que llevaba repitiendo por décadas.</p>
                         <p>El portero de Maidstone tenía hoy un trabajo particular. Uno que se repetía todos los años, como un rito; uno que ya había hecho días antes, pero que ahora, por fin, debía hacer oficialmente y con mucho más rigor.</p>
-                        <p>Se puso el uniforme y se arregló el cabello y la barba, canosa, con pequeños destellos negruzcos de lo que alguna vez fue una cabellera preciosa.</p>`,
+                        <p>Se puso el uniforme y se arregló el cabello y la barba, canosa, con pequeños destellos negruzcos de lo que alguna vez fue una cabellera preciosa.</p></div>`,
                 },
                 authorNotes: ``,
             },
