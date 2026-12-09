@@ -69,6 +69,18 @@ const series = {
                 },
                 authorNotes: ``,
             },
+            {
+                title: "",
+                date: writeDate(2026, 12, 8),
+                altText: "El portero, con abrigo y bufanda, junto al portón abierto; al fondo, un camino sube hacia los edificios de Maidstone",
+                imageFiles: 1,
+                arc: 1,
+                captions: {
+                    1: `<div class="prosa"><p>Tras acomodarse sus pequeños lentes de lectura, salió envuelto en su pesado abrigo. Intentó ajustarse la bufanda alrededor del cuello y luego escondió las manos en los bolsillos antes de acercarse al pesado portón de acero negro.</p>
+                        <p>Con ceremonia, abrió sus puertas, ayudándose de los mecanismos que la escuela había incorporado con los años, y dio paso a un nuevo año escolar en Maidstone.</p></div>`,
+                },
+                authorNotes: ``,
+            },
         ],
     },
 
