@@ -15,7 +15,7 @@
 //      {
 //          title: "Título de la página",      // si lo dejas vacío sale "Página X"
 //          date: writeDate(2026, 12, 3),      // año, mes, día
-//          altText: "",                       // texto al pasar el ratón
+//          altText: "",                       // descripción de la imagen (no se ve; la leen buscadores y lectores de pantalla)
 //          imageFiles: 1,                     // cuántas imágenes forman la página
 //          ext: "webp",                       // (opcional) formato si no es jpg: "png", "webp"...
 //          arc: 1,                            // SOLO Maidstone: número del arco (ver "arcs")

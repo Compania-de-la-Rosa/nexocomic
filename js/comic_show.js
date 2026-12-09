@@ -93,7 +93,7 @@ function writePage() {
     console.log("page code to insert - " + page);
     console.log("alt text to print - " + altText);
     //
-    page = `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />`;
+    page = `<img alt="` + altText + `" src="` + path + `" />`;
     return page;
   } else if (pgData.length >= pg) { //if the array is not blank, and if its at least long enough to have an entry for the current page
 
@@ -104,11 +104,11 @@ function writePage() {
       partExtension = imgPart + i.toString();
       path = (folder != "" ? folder + "/" : "") + image + pg + partExtension + "." + pageExt; //reinit path (there has to be a less dumb way to do this)
       if (i > 1) {page += `<br/>`} //add line break
-      page += `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />`; //add page segment
+      page += `<img alt="` + altText + `" src="` + path + `" />`; //add page segment
       page += panelText(i); //texto narrativo debajo de esta viñeta, si lo hay
       }
     } else {
-      page = `<img alt="` + altText + `" title="` + altText + `" src="` + path + `" />` + panelText(1);
+      page = `<img alt="` + altText + `" src="` + path + `" />` + panelText(1);
     }
     //debug
     console.log("page code to insert - " + page);

@@ -68,7 +68,6 @@ function buildGrid(s, gridClass = "archiveGrid", itemClass = "archiveGridItem", 
         const link = document.createElement("a");
         link.className = itemClass;
         link.href = `${s.viewer}?pg=${i}${navScrollTo}`;
-        link.title = pgTitle + (data.date ? " (" + data.date + ")" : "");
         const img = document.createElement("img");
         img.alt = pgTitle;
         img.src = s.thumbFolder + "/" + image + i + "." + (s.thumbExt || thumbExt);
@@ -115,7 +114,7 @@ function buildTable(s, pageNums) {
         });
 
         if (archiveThumbs) {
-            cellThumb.innerHTML = `<img alt="${pgTitle}" title="${pgTitle}" src="${pgThumb}" onerror="this.onerror=null;this.src='${thumbDefaultPath}'"/>`;
+            cellThumb.innerHTML = `<img alt="${pgTitle}" src="${pgThumb}" onerror="this.onerror=null;this.src='${thumbDefaultPath}'"/>`;
             cellThumb.setAttribute("class", "archiveCellThumb");
         }
         if (archiveNums) {
