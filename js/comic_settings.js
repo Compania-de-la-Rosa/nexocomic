@@ -44,12 +44,17 @@ const series = {
             {
                 title: "",
                 date: writeDate(2026, 12, 8),
-                altText: "Un puente de piedra con farolas lleva a un portón en arco, entre la niebla de un campo",
-                imageFiles: 1,                 // si se añaden más viñetas: pg1_1.jpg, pg1_2.jpg... y subir este número
+                altText: "Un puente de piedra entre la niebla y el portero de Maidstone frente a un calendario de septiembre de 2023",
+                imageFiles: 2,                 // viñetas pg1_1.jpg, pg1_2.jpg... (subir este número al añadir otra)
                 arc: 1,
                 captions: {
                     1: `<p>Parece un sueño. Estático e irresoluble. Casi como si el lugar hubiese sido extraído de un cuadro precioso: un campo cubierto por una niebla que flotaba a pocos metros del suelo, tan densa que apenas se podía ver un poco más allá de la palma de la mano.</p>
                         <p>El frío se hacía cada vez más intenso, señal del fin del verano y el comienzo del otoño.</p>`,
+                    2: `<p>Lejos de todo —de la escuela, del puente y de la ciudad—, una pequeña cabaña dejaba escapar el humo de su chimenea, en medio del camino hacia aquel puente de piedra de gran marco adornado, rejas y portón de acero negro.</p>
+                        <p>Dentro, tras las ventanas empañadas, un hombre despertaba al son de un reloj. Su mano ya conocía el recorrido; sabía bien dónde tocar para apagar esa maldita alarma.</p>
+                        <p>Poco a poco, entre gruñidos, se levantó y tomó los lentes que había dejado a un costado de la cama. La estufa estaba prácticamente sofocada. Miró a su alrededor y comenzó la rutina de la mañana que llevaba repitiendo por décadas.</p>
+                        <p>El portero de Maidstone tenía hoy un trabajo particular. Uno que se repetía todos los años, como un rito; uno que ya había hecho días antes, pero que ahora, por fin, debía hacer oficialmente y con mucho más rigor.</p>
+                        <p>Se puso el uniforme y se arregló el cabello y la barba, canosa, con pequeños destellos negruzcos de lo que alguna vez fue una cabellera preciosa.</p>`,
                 },
                 authorNotes: ``,
             },
