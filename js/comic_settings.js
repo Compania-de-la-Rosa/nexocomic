@@ -76,7 +76,7 @@ const series = {
                 imageFiles: 1,
                 arc: 1,
                 captions: {
-                    1: `<div class="prosa"><p>Tras acomodarse sus pequeños lentes de lectura, salió envuelto en su pesado abrigo. Intentó ajustarse la bufanda alrededor del cuello y luego escondió las manos en los bolsillos antes de acercarse al pesado portón de acero negro.</p>
+                    1: `<div class="prosa"><p>Tras acomodarse sus pequeños lentes de lectura, salió envuelto en su grueso abrigo. Intentó ajustarse la bufanda alrededor del cuello y luego escondió las manos en los bolsillos antes de acercarse al pesado portón de acero negro.</p>
                         <p>Con ceremonia, abrió sus puertas, ayudándose de los mecanismos que la escuela había incorporado con los años, y dio paso a un nuevo año escolar en Maidstone.</p></div>`,
                 },
                 authorNotes: ``,
@@ -88,7 +88,7 @@ const series = {
                 imageFiles: 1,
                 arc: 1,
                 captions: {
-                    1: `<div class="prosa"><p>Maidstone fue fundada allá cuando los castillos y los caballeros aún eran cosa frecuente, en una pequeña isla del lago al sur de Norwich. El símbolo de la escuela; una mujer que sostiene a un bebé en un brazo y una espada en la otra mano: símbolo de la enseñanza y la protección de los jóvenes en este pequeño santuario en mitad del lago.</p></div>`,
+                    1: `<div class="prosa"><p>Maidstone fue fundada allá cuando los castillos y los caballeros aún eran cosa frecuente, en una pequeña isla del lago al sur de Norwich. El símbolo de la escuela es una mujer que sostiene a un bebé en un brazo y una espada en la otra mano: símbolo de la enseñanza y la protección de los jóvenes en este pequeño santuario en mitad del lago.</p></div>`,
                 },
                 authorNotes: ``,
             },
@@ -100,7 +100,7 @@ const series = {
                 arc: 1,
                 captions: {
                     1: `<div class="prosa"><p>Allí volvían los jóvenes a su escuela, a su internado, a sus casas. Los antiguos alumnos regresaban tras el verano junto a sus padres, gente influyente que caminaba y conducía por las calles con aires de suficiencia, preparándose para la inauguración del año escolar. Otros jóvenes se integraban por primera vez, no solo al primer año, sino también a otros cursos, maravillados con los lujos y la exclusividad que podía ofrecerles este pequeño paraíso.</p>
-                        <p>Por toda la isla se alzaban hermosas construcciones antiguas, remodeladas ya infinidad de veces en el intento de conservar la elegancia de un pasado lejano. Casas de ladrillo con tejas negras y ventanas blancas, distintas entre sí sobre todo por sus jardines frontales, llenos de árboles y arbustos con flores de múltiples colores, que le daban vida a un lugar que, de no ser por ellas, se vería lúgubre.</p></div>`,
+                        <p>Por toda la isla se alzaban hermosas construcciones antiguas, remodeladas ya infinidad de veces en el intento de conservar la elegancia de un pasado lejano. Casas de ladrillo con tejas negras y ventanas blancas, distintas entre sí sobre todo por sus jardines frontales, llenos de árboles y arbustos con flores de múltiples colores, que le daban vida a un lugar que, de no ser por sus flores, se vería lúgubre.</p></div>`,
                 },
                 authorNotes: ``,
             },
@@ -111,10 +111,10 @@ const series = {
                 imageFiles: 1,
                 arc: 1,
                 captions: {
-                    1: `<div class="prosa"><p>El camino principal se bifurcaba en dos avenidas. Frente a la plaza se veía la gran biblioteca de la escuela, y en el centro de la plaza, un farol antiguo; el primero de sus faroles de aceite que marcó ya un viejo hito en su larga historia, que aún hoy se enciende religiosamente cada noche con débil brillo amarillento, opacado por los otros que hace tiempo habían sido reacondicionados con tecnología más moderna.</p>
+                    1: `<div class="prosa"><p>El camino principal se bifurcaba en dos avenidas alrededor de una plaza. Frente a ella se veía la gran biblioteca de la escuela, y en el centro de la plaza, un farol antiguo: el primero de sus faroles de aceite que marcó ya un viejo hito en su larga historia, que aún hoy se enciende religiosamente cada noche con débil brillo amarillento, opacado por los otros que hace tiempo habían sido reacondicionados con tecnología más moderna.</p>
                         <p>A un costado de la plaza se veía el lateral de la escuela, con su portería, su iglesia, sus aulas, su hall y todo lo demás. Pero aquello era irrelevante, pues lo principal era la fachada de la escuela, digna e imponente.</p></div>`,
                 },
-                authorNotes: ``,
+                authorNotes: `<p>Mapa provisional, sujeto a cambios.</p>`,
             },
             {
                 title: "",
@@ -123,7 +123,7 @@ const series = {
                 imageFiles: 1,
                 arc: 1,
                 captions: {
-                    1: `<div class="prosa"><p>Frente a ella se extendía una explanada gigantesca, despejada de bancas y de sitios para sentarse. Era un espacio amplio, con una única estatua frente a la escuela: la de su primer rector, la persona que, después de Maidstone y su fundación formal, tomó oficialmente las riendas de la institución.</p></div>`,
+                    1: `<div class="prosa"><p>Frente a ella se extendía una explanada gigantesca, despejada de bancas y de sitios para sentarse. Era un espacio amplio, con una única estatua: la de su primer rector, la persona que, después de Maidstone y su fundación formal, tomó oficialmente las riendas de la institución.</p></div>`,
                 },
                 authorNotes: ``,
             },
