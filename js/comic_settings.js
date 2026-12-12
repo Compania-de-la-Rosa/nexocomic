@@ -123,7 +123,7 @@ const series = {
                 imageFiles: 1,
                 arc: 1,
                 captions: {
-                    1: `<div class="prosa"><p>Frente a ella se extendía una explanada gigantesca, despejada de bancas y de sitios para sentarse. Era un espacio amplio, con una única estatua frente a la escuela: la de su primer rector, la persona que, después de Maidstone y su fundación formal, tomó formalmente las riendas de la institución.</p></div>`,
+                    1: `<div class="prosa"><p>Frente a ella se extendía una explanada gigantesca, despejada de bancas y de sitios para sentarse. Era un espacio amplio, con una única estatua frente a la escuela: la de su primer rector, la persona que, después de Maidstone y su fundación formal, tomó oficialmente las riendas de la institución.</p></div>`,
                 },
                 authorNotes: ``,
             },
