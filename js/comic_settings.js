@@ -104,6 +104,18 @@ const series = {
                 },
                 authorNotes: ``,
             },
+            {
+                title: "",
+                date: writeDate(2026, 12, 12),
+                altText: "Mapa de Saint Maidstone: el camino principal se bifurca entre la Casa Timbrales, la Biblioteca y la Escuela",
+                imageFiles: 1,
+                arc: 1,
+                captions: {
+                    1: `<div class="prosa"><p>El camino principal se bifurcaba en dos avenidas. Frente a la plaza se veía la gran biblioteca de la escuela, y en el centro de la plaza, un farol antiguo; el primero de sus faroles de aceite que marcó ya un viejo hito en su larga historia, que aún hoy se enciende religiosamente cada noche con débil brillo amarillento, opacado por los otros que hace tiempo habían sido reacondicionados con tecnología más moderna.</p>
+                        <p>A un costado de la plaza se veía el lateral de la escuela, con su portería, su iglesia, sus aulas, su hall y todo lo demás. Pero aquello era irrelevante, pues lo principal era la fachada de la escuela, digna e imponente.</p></div>`,
+                },
+                authorNotes: ``,
+            },
         ],
     },
 
