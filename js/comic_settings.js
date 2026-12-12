@@ -81,6 +81,17 @@ const series = {
                 },
                 authorNotes: ``,
             },
+            {
+                title: "",
+                date: writeDate(2026, 12, 12),
+                altText: "El símbolo de Maidstone: una mujer con un bebé en un brazo y una espada en la otra mano, ante un castillo en una isla del lago",
+                imageFiles: 1,
+                arc: 1,
+                captions: {
+                    1: `<div class="prosa"><p>Maidstone fue fundada allá cuando los castillos y los caballeros aún eran cosa frecuente, en una pequeña isla del lago al sur de Norwich. El símbolo de la escuela; una mujer que sostiene a un bebé en un brazo y una espada en la otra mano: símbolo de la enseñanza y la protección de los jóvenes en este pequeño santuario en mitad del lago.</p></div>`,
+                },
+                authorNotes: ``,
+            },
         ],
     },
 
