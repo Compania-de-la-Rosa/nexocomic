@@ -92,6 +92,18 @@ const series = {
                 },
                 authorNotes: ``,
             },
+            {
+                title: "",
+                date: writeDate(2026, 12, 12),
+                altText: "Una calle de la isla con casas antiguas: estudiantes con maletas, un coche con un padre y su hijo y alumnas en la entrada de una casa",
+                imageFiles: 1,
+                arc: 1,
+                captions: {
+                    1: `<div class="prosa"><p>Allí volvían los jóvenes a su escuela, a su internado, a sus casas. Los antiguos alumnos regresaban tras el verano junto a sus padres, gente influyente que caminaba y conducía por las calles con aires de suficiencia, preparándose para la inauguración del año escolar. Otros jóvenes se integraban por primera vez, no solo al primer año, sino también a otros cursos, maravillados con los lujos y la exclusividad que podía ofrecerles este pequeño paraíso.</p>
+                        <p>Por toda la isla se alzaban hermosas construcciones antiguas, remodeladas ya infinidad de veces en el intento de conservar la elegancia de un pasado lejano. Casas de ladrillo con tejas negras y ventanas blancas, distintas entre sí sobre todo por sus jardines frontales, llenos de árboles y arbustos con flores de múltiples colores, que le daban vida a un lugar que, de no ser por ellas, se vería lúgubre.</p></div>`,
+                },
+                authorNotes: ``,
+            },
         ],
     },
 
